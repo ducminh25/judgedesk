@@ -5,6 +5,22 @@ Versioning; các bản `1.x` giữ tương thích updater và dữ liệu ứng 
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-11-04
+
+### Ngôn Ngữ Tùy Chỉnh, Kéo Thả Thư Mục Thông Minh, Tái Thiết Kế Giao Diện & Khắc Phục Cảnh Báo Nhầm Windows Defender
+
+- **Hỗ trợ Ngôn ngữ & Trình biên dịch Tùy chỉnh (`Custom Language Toolchains`)**:
+  - Cho phép người dùng tự thêm, chỉnh sửa và xóa các ngôn ngữ lập trình tùy chỉnh (ví dụ: Rust, Go, C#, JavaScript/Node.js, Kotlin, ...) trực tiếp trong cửa sổ **Quản lý Trình biên dịch (`F6 Toolchain Manager`)**.
+  - Hỗ trợ cấu hình mẫu lệnh biên dịch (`compileCommandTemplate`) và lệnh chạy (`runCommandTemplate`) với các biến thế chỗ chuẩn (`{src}`, `{exe}`, `{work_dir}`, `{main_class}`), phần mở rộng tệp nguồn, hệ số nhân giới hạn thời gian/bộ nhớ (`timeLimitMultiplier`, `memoryLimitBonusMb`), biến môi trường tùy chỉnh và tự động kiểm tra/chứng nhận chạy thử trong sandbox cô lập (AppContainer / Seatbelt / Bubblewrap).
+- **Kéo thả Thư mục Thông minh trực tiếp vào ứng dụng (`Smart Directory Drag & Drop`)**:
+  - Hỗ trợ kéo thả trực tiếp thư mục từ hệ điều hành vào Bảng điểm hoặc vào hộp thoại Chọn thư mục (`F2` / `F3`), bên cạnh tệp kỳ thi `.judgedesk`.
+  - Tự động phân tích cấu trúc thư mục được kéo thả, nạp đồng thời cả **Bộ đề (`Tests`)** và **Thí sinh (`Contestants`)** trong một thao tác duy nhất khi kéo thả thư mục gốc kỳ thi, hoặc tự động phân loại và nạp đúng mục tương ứng khi kéo thả riêng thư mục bộ đề hay thư mục thí sinh. Không cần đặt tên thư mục theo quy tắc nào.
+- **Tái thiết kế Giao diện Desktop, Bảng điểm & Hộp thoại (`Desktop UI Overhaul & Scoreboard Refinement`)**:
+  - Làm mới toàn diện giao diện người dùng theo chuẩn ứng dụng desktop kỹ thuật sắc nét (viền `1px` rõ ràng, loại bỏ hiệu ứng glow/blur dư thừa, đồng bộ chế độ Sáng/Tối): thanh công cụ (`AppToolbar`), bảng điểm, hộp thoại chi tiết bài chấm, nhật ký chấm, cửa sổ tiến trình, trình quản lý compiler, cài đặt OSD và trung tâm trợ giúp.
+  - Tối ưu mật độ hiển thị trên Bảng điểm với căn chỉnh số liệu dạng bảng, hiển thị trực quan trạng thái từng bài/từng thí sinh, điều hướng bàn phím hoàn chỉnh và đồng bộ thuật ngữ song ngữ Tiếng Việt / Tiếng Anh.
+- **Khắc phục Cảnh báo nhầm của Windows Defender / Smart App Control**:
+  - Loại bỏ cờ cắt bỏ bảng ký hiệu (`-s` / `strip=symbols`) và bổ sung cờ `-Wl,--no-insert-timestamp` khi biên dịch bài nộp trên Windows, ngăn chặn tình trạng Windows Defender / Smart App Control nhận diện nhầm tệp `.exe` của thí sinh là mã độc (`Program:Win32/Wacapew.C!ml`) gây lỗi `ERROR_ACCESS_DENIED (os error 5)` hoặc `STATUS_VIRUS_INFECTED`.
+
 ## [1.6.1] - 2026-10-24
 
 ### Trung Tâm Thông Báo, Bản Linux Full & Tương Thích Đa Nền Tảng
@@ -320,7 +336,7 @@ Versioning; các bản `1.x` giữ tương thích updater và dữ liệu ứng 
 - Thêm nút cốc cà phê giữa Updater và Công cụ. JudgeDesk luôn hỏi xác nhận trước
   khi mở trang QR ủng hộ bằng trình duyệt mặc định.
 
-## [1.3.3] - 2026-08-13
+## [1.3.3][1.3.3] - 2026-08-13
 
 ### Hiệu năng và độ phản hồi
 
@@ -352,7 +368,7 @@ Versioning; các bản `1.x` giữ tương thích updater và dữ liệu ứng 
 - Không thay đổi hệ điều hành hỗ trợ: Windows 10/11 x64 và macOS 11+ trên Apple
   Silicon; application identifier, dữ liệu người dùng và updater key được giữ nguyên.
 
-## [1.3.2] - 2026-08-10
+## [1.3.2][1.3.2] - 2026-08-10
 
 ### Toolchain và trải nghiệm cài đặt
 
@@ -374,8 +390,7 @@ Versioning; các bản `1.x` giữ tương thích updater và dữ liệu ứng 
 
 ### Cấu hình bài và hướng dẫn
 
-- Thêm cấu hình biên dịch riêng từng bài trong `Config.cfg`: `Tương thích
-  Themis` (mặc định), `Hiện đại (tham khảo IOI/ICPC 2025)`, `ICPC World Finals`
+- Thêm cấu hình biên dịch riêng từng bài trong `Config.cfg`: `Tương thích Themis` (mặc định), `Hiện đại (tham khảo IOI/ICPC 2025)`, `ICPC World Finals`
   và `Tùy chỉnh`. Flags được lưu dưới dạng argv snapshot; các override source,
   output, plugin, toolchain root và linker nguy hiểm bị chặn.
 - Thêm Help Center offline song ngữ, tìm kiếm, phím F1, nút Hướng dẫn bên trái
@@ -383,7 +398,7 @@ Versioning; các bản `1.x` giữ tương thích updater và dữ liệu ứng 
 - Audit khả năng portable được ghi lại riêng; v1.3.2 vẫn chỉ hỗ trợ installer
   Windows và disk image macOS, không phát hành ZIP/SFX portable.
 
-## [1.3.0] - 2026-08-01
+## [1.3.0][1.3.0] - 2026-08-01
 
 ### Chấm bài đa ngôn ngữ
 
@@ -445,7 +460,7 @@ Versioning; các bản `1.x` giữ tương thích updater và dữ liệu ứng 
 - Bổ sung gate thật cho package, C/Pascal/Java/Python, custom checker, resource
   limit, single-instance, macOS process supervisor và packaged Full app.
 
-## [1.2.7] - 2026-07-27
+## [1.2.7][1.2.7] - 2026-07-27
 
 ### Ổn định Python được quản lý trên macOS
 
@@ -477,7 +492,7 @@ Versioning; các bản `1.x` giữ tương thích updater và dữ liệu ứng 
 - CI xác nhận typecheck, toàn bộ server tests, frontend/backend build và Tauri
   shell trên Windows 2022 và macOS 15.
 
-## [1.2.6] - 2026-07-26
+## [1.2.6][1.2.6] - 2026-07-26
 
 ### Hợp nhất Repository & Phát hành Công khai (Public Release)
 
@@ -492,7 +507,7 @@ Versioning; các bản `1.x` giữ tương thích updater và dữ liệu ứng 
 - Bổ sung quy tắc `process-exec` cho thư mục `toolchain_root` trong cấu hình Seatbelt sandbox, cho phép thi hành trình thông dịch Python trong managed runtime mà không bị từ chối quyền.
 - Bảo toàn tuyệt đối các cơ chế bảo mật: chặn mạng, chặn giới hạn tiến trình/luồng (forkbomb), từ chối thực thi cmd/shell và cách ly tệp trong workspace.
 
-## [1.2.4] - 2026-07-23
+## [1.2.4][1.2.4] - 2026-07-23
 
 ### Sửa lỗi macOS
 
@@ -512,7 +527,7 @@ Versioning; các bản `1.x` giữ tương thích updater và dữ liệu ứng 
 - Làm rõ bước cài DMG một lần để đổi bundle cũ `ThemisV2.app` thành
   `JudgeDesk.app`; updater in-place vẫn giữ nguyên identifier và dữ liệu.
 
-## [1.2.3] - 2026-07-22
+## [1.2.3][1.2.3] - 2026-07-22
 
 ### Sửa lỗi macOS
 
@@ -524,7 +539,7 @@ Versioning; các bản `1.x` giữ tương thích updater và dữ liệu ứng 
 - Bỏ cờ strip `-s` đã obsolete trên linker mới của Apple. Windows và Linux vẫn
   giữ nguyên các compiler flag hiện tại.
 
-## [1.2.2] - 2026-07-22
+## [1.2.2][1.2.2] - 2026-07-22
 
 ### Sửa lỗi macOS
 
@@ -537,7 +552,7 @@ Versioning; các bản `1.x` giữ tương thích updater và dữ liệu ứng 
 - New contest, Open contest và đóng ứng dụng không còn hỏi lưu một contest rỗng
   khi scoreboard chưa có thí sinh hoặc problem.
 
-## [1.2.1] - 2026-07-22
+## [1.2.1][1.2.1] - 2026-07-22
 
 ### Native protection và tính đúng đắn
 
@@ -585,7 +600,7 @@ Versioning; các bản `1.x` giữ tương thích updater và dữ liệu ứng 
 - Đối chiếu 1.060 test với Themis: điểm cấp problem khớp sau quy đổi thang điểm;
   JudgeDesk cho kết quả ổn định hơn trên các test sát ngưỡng thời gian.
 
-## [1.2.0] - 2026-07-19
+## [1.2.0][1.2.0] - 2026-07-19
 
 ### Nổi bật
 
