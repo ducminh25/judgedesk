@@ -5,6 +5,14 @@ Versioning; các bản `1.x` giữ tương thích updater và dữ liệu ứng 
 
 ## [Unreleased]
 
+## [1.6.3] - 2026-11-29
+
+### Cải thiện Bảng điểm, Giao diện & Độ ổn định Trình biên dịch
+
+- **Bảng điểm ưu tiên điểm số & trạng thái rõ hơn**: Hiển thị điểm trực tiếp kèm nhãn trạng thái theo mức ưu tiên (`JE`, `CE`, `RE`, `TLE`, `WA`, `AC`...), tách riêng lỗi hệ thống (`JE`) bằng màu tím và cải thiện độ tương phản Sáng/Tối.
+- **Tinh chỉnh giao diện ứng dụng**: Làm gọn và đồng bộ thanh công cụ, hộp thoại chi tiết bài chấm, thông báo, quản lý trình biên dịch và trung tâm hướng dẫn.
+- **Cải thiện độ ổn định trình biên dịch trên máy**: Tự động chuẩn bị môi trường chạy an toàn ổn định hơn khi dùng trình biên dịch cài sẵn trên máy, kèm hiển thị tiến trình chuẩn bị ở lần đầu.
+
 ## [1.6.2] - 2026-11-04
 
 ### Ngôn Ngữ Tùy Chỉnh, Kéo Thả Thư Mục Thông Minh, Tái Thiết Kế Giao Diện & Khắc Phục Cảnh Báo Nhầm Windows Defender
