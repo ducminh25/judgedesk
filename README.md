@@ -133,11 +133,11 @@ Trong ứng dụng, nhấn `F1` bất kỳ lúc nào để mở **Trung tâm hư
 JudgeDesk được phát triển và duy trì **hoàn toàn miễn phí** nhằm phục vụ cộng đồng giáo viên và học sinh dạy - học lập trình. Nếu ứng dụng giúp ích cho công việc giảng dạy, chấm thi của thầy/cô và các bạn, mọi người có thể ủng hộ tác giả một ly cà phê để tiếp thêm động lực duy trì và phát triển các tính năng mới:
 
 <p align="center">
-  <img src="https://img.vietqr.io/image/MB-0835385259-compact.svg?amount=&addInfo=JudgeDesk%20Donation" alt="Mã QR Ủng hộ tác giả Hoàng Đức Minh" width="320" />
+  <img src="./assets/donate-qr-mb.jpg" alt="Mã QR Ủng hộ tác giả Hoàng Đức Minh" width="360" />
 </p>
 
 - **Ngân hàng:** MB
 - **Chủ tài khoản:** HOANG DUC MINH
-- **Số tài khoản:** `0835385259`
+- **Số tài khoản:** `9198578888`
 
 Trân trọng cảm ơn sự đồng hành và đóng góp của quý thầy cô và các bạn!
